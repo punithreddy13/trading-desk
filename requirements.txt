@@ -1,0 +1,8 @@
+fastapi==0.139.0
+uvicorn==0.46.0
+MetaTrader5==5.0.5735
+httpx
+websockets
+requests
+python-dotenv
+psutil>=5.9

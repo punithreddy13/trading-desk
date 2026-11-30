@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a0d13">
+<title>Vantage Desk</title>
+<link rel="stylesheet" href="/static/css/style.css?v=__BUILD__">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>">
+<!-- version every module URL from one build token so a restart always ships fresh JS -->
+<script type="importmap">
+{
+  "imports": {
+    "/static/js/util.js": "/static/js/util.js?v=__BUILD__",
+    "/static/js/api.js": "/static/js/api.js?v=__BUILD__",
+    "/static/js/store.js": "/static/js/store.js?v=__BUILD__",
+    "/static/js/alertsound.js": "/static/js/alertsound.js?v=__BUILD__",
+    "/static/js/watchbar.js": "/static/js/watchbar.js?v=__BUILD__",
+    "/static/js/bgfx.js": "/static/js/bgfx.js?v=__BUILD__",
+    "/static/js/addaccount.js": "/static/js/addaccount.js?v=__BUILD__",
+    "/static/js/biasbar.js": "/static/js/biasbar.js?v=__BUILD__",
+    "/static/js/dismissmenu.js": "/static/js/dismissmenu.js?v=__BUILD__",
+    "/static/js/views/overview.js": "/static/js/views/overview.js?v=__BUILD__",
+    "/static/js/views/news.js": "/static/js/views/news.js?v=__BUILD__",
+    "/static/js/views/bonds.js": "/static/js/views/bonds.js?v=__BUILD__",
+    "/static/js/views/manage.js": "/static/js/views/manage.js?v=__BUILD__",
+    "/static/js/views/calculators.js": "/static/js/views/calculators.js?v=__BUILD__",
+    "/static/js/views/market.js": "/static/js/views/market.js?v=__BUILD__",
+    "/static/js/views/calendar.js": "/static/js/views/calendar.js?v=__BUILD__",
+    "/static/js/views/trades.js": "/static/js/views/trades.js?v=__BUILD__",
+    "/static/js/views/execute.js": "/static/js/views/execute.js?v=__BUILD__",
+    "/static/js/views/journal.js": "/static/js/views/journal.js?v=__BUILD__",
+    "/static/js/views/report.js": "/static/js/views/report.js?v=__BUILD__",
+    "/static/js/views/report-breakdown.js": "/static/js/views/report-breakdown.js?v=__BUILD__",
+    "/static/js/views/report-perf.js": "/static/js/views/report-perf.js?v=__BUILD__",
+    "/static/js/views/copy.js": "/static/js/views/copy.js?v=__BUILD__",
+    "/static/js/views/hotnews.js": "/static/js/views/hotnews.js?v=__BUILD__",
+    "/static/js/views/imview.js": "/static/js/views/imview.js?v=__BUILD__",
+    "/static/js/views/econcal.js": "/static/js/views/econcal.js?v=__BUILD__",
+    "/static/js/views/risk.js": "/static/js/views/risk.js?v=__BUILD__",
+    "/static/js/views/goals.js": "/static/js/views/goals.js?v=__BUILD__",
+    "/static/js/views/po3.js": "/static/js/views/po3.js?v=__BUILD__",
+    "/static/js/views/ema.js": "/static/js/views/ema.js?v=__BUILD__",
+    "/static/js/views/alerts.js": "/static/js/views/alerts.js?v=__BUILD__"
+  }
+}
+</script>
+</head>
+<body>
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">P</div>
+      <div>
+        <div class="brand-name">VANTAGE DESK</div>
+        <div class="brand-sub">Vantage · MT5</div>
+      </div>
+    </div>
+    <select id="acct-switch" class="acct-switch" aria-label="Account" hidden></select>
+    <nav class="nav" id="nav">
+      <div class="nav-group">Dashboard</div>
+      <a data-view="overview" class="active" style="--c:#4f8cff"><span class="ico">📊</span><span class="lbl">Overview</span></a>
+      <a data-view="trades" style="--c:#22c55e"><span class="ico">📈</span><span class="lbl">Live Trades</span><span class="nav-badge" id="nav-pos-count"></span></a>
+      <a data-view="report" style="--c:#f5c542"><span class="ico">🧾</span><span class="lbl">Daily Report</span></a>
+      <a data-view="copy" style="--c:#38bdf8"><span class="ico">🔁</span><span class="lbl">Copy Trade</span></a>
+      <a id="nav-futures" href="/futures/" target="_blank" rel="noopener" style="--c:#22d3ee" title="Futures Desk: copies Exness direction to NinjaTrader (opens in a new tab; works through the web link too)"><span class="ico">🧭</span><span class="lbl">Futures Desk ↗</span></a>
+      <a data-view="journal" style="--c:#fbbf24"><span class="ico">📓</span><span class="lbl">Journal</span></a>
+      <div class="nav-group">Trade</div>
+      <a data-view="execute" style="--c:#ff9f43"><span class="ico">⚡</span><span class="lbl">Execute</span></a>
+      <a data-view="manage" style="--c:#a78bfa"><span class="ico">🤖</span><span class="lbl">Auto-Manage</span><span class="nav-badge" id="nav-manage"></span></a>
+      <a data-view="calculators" style="--c:#2bd0e0"><span class="ico">🧮</span><span class="lbl">Calculators</span></a>
+      <a data-view="market" style="--c:#38bdf8"><span class="ico">🔍</span><span class="lbl">Market Check</span><span class="nav-badge" id="nav-market"></span></a>
+      <div class="nav-group">Research</div>
+      <a data-view="imview" style="--c:#fbbf24"><span class="ico">🔗</span><span class="lbl">Intermarket</span></a>
+      <a data-view="hotnews" style="--c:#f97316"><span class="ico">🔥</span><span class="lbl">Hot News</span></a>
+      <a data-view="econcal" style="--c:#22c55e"><span class="ico">🗓</span><span class="lbl">Economic Calendar</span></a>
+      <a data-view="news" style="--c:#f05656"><span class="ico">📰</span><span class="lbl">News</span><span class="nav-badge" id="nav-news"></span></a>
+      <a data-view="bonds" style="--c:#94a3b8"><span class="ico">🏛</span><span class="lbl">US Bonds</span></a>
+      <a data-view="calendar" style="--c:#fb7185"><span class="ico">📅</span><span class="lbl">Calendar</span></a>
+      <div class="nav-group">Bots</div>
+      <a data-view="po3" style="--c:#34d399"><span class="ico">🎯</span><span class="lbl">PO3 Bot</span><span class="nav-badge" id="nav-po3"></span></a>
+      <a data-view="ema" style="--c:#60a5fa"><span class="ico">📉</span><span class="lbl">EMA 9/15</span><span class="nav-badge" id="nav-ema"></span></a>
+      <div class="nav-group">Control</div>
+      <a data-view="risk" style="--c:#f43f5e"><span class="ico">🛡</span><span class="lbl">Risk Rules</span></a>
+      <a data-view="goals" style="--c:#eab308"><span class="ico">🏆</span><span class="lbl">Goals</span></a>
+      <a data-view="alerts" style="--c:#f97316"><span class="ico">🔔</span><span class="lbl">Alerts &amp; Logs</span></a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="conn" id="conn"><span class="dot"></span><span id="conn-text">connecting…</span></div>
+      <div class="acct-pill" id="acct-pill"></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-title"><span id="view-title">Overview</span><span class="m-status" id="m-status"></span>        <button class="snd-btn" id="snd-btn" type="button">🔈 Tap to enable sound</button>
+        <button class="snd-btn bgfx-btn" id="bgfx-btn" type="button" title="Turn the moving background on or off (this browser only)">✨ Background</button></div>
+      <div class="topbar-stats" id="topbar-stats"></div>
+    </header>
+
+    <div class="watchrow">
+      <div class="mini-ticker" id="ticker"></div>
+      <div class="news-res" id="newsres"></div>
+    </div>
+    <div class="biasbar hidden" id="biasbar"></div>
+    <div class="breaking hidden" id="breaking" aria-live="polite"></div>
+    <button class="alert-toggle" id="alert-toggle" type="button" title="Show / hide the news, market strip and alert banners">
+      <span class="at-caret">▾</span> <span id="alert-toggle-label">Alerts</span></button>
+    <div class="alertzone" id="alertzone">
+    <div class="newsbar hidden" id="newsbar"></div>
+    <div class="imstrip hidden" id="imstrip"></div>
+
+    <div class="banners" id="banners"></div>
+    </div>
+
+    <section class="view" id="view-overview"></section>
+    <section class="view hidden" id="view-news"></section>
+    <section class="view hidden" id="view-bonds"></section>
+    <section class="view hidden" id="view-hotnews"></section>
+    <section class="view hidden" id="view-imview"></section>
+    <section class="view hidden" id="view-econcal"></section>
+    <section class="view hidden" id="view-calendar"></section>
+    <section class="view hidden" id="view-trades"></section>
+    <section class="view hidden" id="view-manage"></section>
+    <section class="view hidden" id="view-calculators"></section>
+    <section class="view hidden" id="view-market"></section>
+    <section class="view hidden" id="view-execute"></section>
+    <section class="view hidden" id="view-journal"></section>
+    <section class="view hidden" id="view-report"></section>
+  <section class="view hidden" id="view-copy"></section>
+    <section class="view hidden" id="view-risk"></section>
+    <section class="view hidden" id="view-goals"></section>
+    <section class="view hidden" id="view-po3"></section>
+    <section class="view hidden" id="view-ema"></section>
+    <section class="view hidden" id="view-alerts"></section>
+  </main>
+</div>
+
+<div class="toast-holder" id="toasts"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
+<script type="module" src="/static/js/app.js?v=__BUILD__"></script>
+</body>
+</html>
