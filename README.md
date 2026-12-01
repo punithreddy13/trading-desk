@@ -49,6 +49,33 @@ Design decisions worth calling out:
   sizes positions via the broker's own profit calculation instead of trusting `tick_value`,
   which some servers report off by 100x.
 
+## Live data pipeline
+
+Everything on screen is live. The desk merges a broker feed and 30+ public sources into one
+stream, with no paid data vendor.
+
+| Source | What's ingested | Refresh |
+|---|---|---|
+| **MetaTrader 5** | Positions, orders, deal history, equity, M1 candles, ticks | Monitor loop every tick; equity snapshots every 10 s; deal history every 10 s |
+| **Headline wire** | 25 RSS/news feeds: CNBC, MarketWatch, BBC, Al Jazeera, DW, ForexLive, FXStreet, OilPrice, CoinDesk, and official releases from the Fed, ECB, Bank of England, White House and Federal Register | Each feed every 90 s, fetched in parallel on an 8-worker thread pool |
+| **Economic calendar** | ForexFactory schedule plus TradingView calendar actuals vs forecasts | Calendar every 15 min; actuals every 60 s, **every 15 s around a release** |
+| **US Treasury** | Daily par yield curve and auction calendar | 15–30 min TTL cache |
+| **Intermarket** | DXY (rebuilt from 5 broker FX pairs with the ICE index weights when the broker has no DXY), oil, gold, indices | 2–5 s TTL |
+
+How it stays reliable:
+
+- **Adaptive polling:** the calendar poll speeds up near scheduled releases; the rate-limited
+  FinancialJuice wire backs off exponentially on HTTP 429 (60 s → 600 s ceiling) and recovers on success.
+- **Deduplication:** each item gets a stable SHA-1 ID, and the same headline syndicated across
+  outlets within 12 h (matched on the normalized title) is shown once.
+- **Per-source TTL caches** so the UI can refresh aggressively without hammering upstream sites,
+  and so one slow or failing feed never blocks the others.
+- **Push, not pull:** the backend broadcasts a single overview payload over WebSockets, so every
+  open browser tab sees the same state with no polling from the client.
+- **Derived signals:** headlines are scored against rule-based themes (rates, war/escalation,
+  tariffs, AI-regulation…) into a gold and Nasdaq bias, then checked against the actual price
+  move; high-impact items fire dashboard banners and optional Discord/Slack alerts.
+
 ## Features
 
 | Area | What it does |
