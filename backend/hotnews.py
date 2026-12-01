@@ -384,7 +384,7 @@ def _discord(items):
     try:
         req = urllib.request.Request(hook, data=json.dumps(payload).encode(),
                                      headers={"Content-Type": "application/json",
-                                              "User-Agent": "vantage-desk-hotnews/1.0"})
+                                              "User-Agent": "trading-desk-hotnews/1.0"})
         urllib.request.urlopen(req, timeout=10)
     except Exception as e:  # noqa: BLE001
         if time.time() - _push["fail_logged"] > 600:

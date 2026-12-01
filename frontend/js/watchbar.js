@@ -274,7 +274,7 @@ function paintSoundBtn() {
 // Mute is kept on the desk (not just in this browser) so a new public link, another
 // device or a cleared browser does not silently turn the sound back on.
 // ONE mute for every desk, tab and device: it is stored in a file all four desks share, so
-// muting Main also mutes BlueGuardian, Vantage #2, Live, and the phone.
+// muting Main also mutes every other desk and the phone.
 function setMute(v) {
   snd.setMuted(v);
   fetch("/api/ui/shared", { method: "PUT", headers: { "Content-Type": "application/json" },

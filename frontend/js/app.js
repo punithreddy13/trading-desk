@@ -360,7 +360,7 @@ function showDeskDown(acct) {
     sel.innerHTML = list.map((a) => `<option value="${esc(a.id)}"${a === me ? " selected" : ""}>` +
       `${esc(a.name)}${a.online ? "" : a.desk_up ? " · terminal closed" : " · desk not running (pick to start)"}` +
       `${a.read_only && a.desk_up ? " · track-only" : ""}</option>`).join("")
-      + (canAdd ? `<option value="__add">＋ Add account (Exness / Vantage)…</option>` : "")
+      + (canAdd ? `<option value="__add">＋ Add MT5 account…</option>` : "")
       + (canAdd && list.some((a) => !a.me) ? `<option value="__remove">－ Remove an account…</option>` : "");
     if (list.length < 2 && !canAdd) return;
     sel.hidden = false;

@@ -61,7 +61,7 @@ async def lifespan(app):
         ema_bot.bot.start()          # polls only while settings.ema.enabled
         po3_bot.bot.start()          # polls only while settings.po3.enabled
         copier_mod.copier.start()    # idles unless settings.copy.enabled
-    db.log_event("startup", "Vantage desk backend started", severity="info")
+    db.log_event("startup", "Trading desk backend started", severity="info")
     threading.Thread(target=_contract_audit, daemon=True).start()
     yield
     if not mt5c.READ_ONLY:
@@ -106,7 +106,7 @@ def _contract_audit():
     contract_audit["ran_at"] = time.time()
 
 
-app = FastAPI(title="Vantage Desk", lifespan=lifespan)
+app = FastAPI(title="Trading Desk", lifespan=lifespan)
 
 
 @app.get("/api/contract-audit")
@@ -177,7 +177,7 @@ def _client(request):
 
 LOGIN_PAGE = """<!doctype html><html><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vantage Desk - sign in</title>
+<title>Trading Desk - sign in</title>
 <style>
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:#04060d;
 color:#e6e9f2;font-family:system-ui,sans-serif}
@@ -189,7 +189,7 @@ button{margin-top:12px;width:100%;padding:12px;border:0;border-radius:9px;backgr
 color:#fff;font-size:15px;font-weight:600}
 .err{color:#f05656;font-size:13px;margin-top:10px}
 </style></head><body><form method="post" action="/login">
-<h1>Vantage Desk</h1><p>Enter the dashboard password.</p>
+<h1>Trading Desk</h1><p>Enter the dashboard password.</p>
 <input type="password" name="password" autofocus autocomplete="current-password" placeholder="Password">
 <button type="submit">Sign in</button>__ERR__</form></body></html>"""
 
@@ -1955,7 +1955,7 @@ async def account_proxy(aid: str, rest: str, request: Request):
                                   params=request.query_params, content=await request.body(),
                                   headers={"content-type": request.headers.get("content-type", "application/json")})
     except httpx.HTTPError:
-        raise HTTPException(503, "That account's desk is not running (start_vantage2.bat)")
+        raise HTTPException(503, "That account's desk is not running (start its .bat)")
     return Response(r.content, status_code=r.status_code,
                     media_type=r.headers.get("content-type", "application/json"))
 

@@ -57,7 +57,7 @@ export async function openAddAccount(existingNames = []) {
     if (!name.value.trim() || name.value === was) name.value = nextName(broker);
   });
   if (!have.size) body.querySelector(".aa-err").hidden = false, body.querySelector(".aa-err").textContent =
-    "No Exness, Vantage or plain MetaTrader 5 terminal is installed on this computer. Install one from the broker's website (or metatrader5.com) first.";
+    "No MetaTrader 5 terminal is installed on this computer. Install one from the broker's website (or metatrader5.com) first.";
   body.querySelector(".aa-go").onclick = async () => {
     const ro = body.querySelector("input[name=aa-mode]:checked").value === "ro";
     const err = body.querySelector(".aa-err");
@@ -94,7 +94,7 @@ export async function openAddAccount(existingNames = []) {
   };
 }
 // "- Remove an account": stops that desk and takes it out of the list. Its journal / reports are kept
-// (moved to vantage-desk\removed\); the trading account itself is untouched. Deleting its MT5 terminal
+// (moved to trading-desk\removed\); the trading account itself is untouched. Deleting its MT5 terminal
 // is a separate tick box, offered only for a copy "+ Add account" made.
 // `list` = /api/accounts rows (names with login + DEMO/REAL), `viewing` = the account on screen.
 export async function openRemoveAccount(list = [], viewing = null) {
@@ -136,7 +136,7 @@ export async function openRemoveAccount(list = [], viewing = null) {
     const nm = esc(a.name);
     sel.innerHTML = `<div class="aa-step">What happens</div><ul class="aa-what">
         <li>Its desk stops and <b>${nm}</b> leaves the account list (and no longer starts with the others).</li>
-        <li>Its journal and reports are <b>kept</b>, moved to <span class="aa-path">vantage-desk\\removed\\</span>.</li>
+        <li>Its journal and reports are <b>kept</b>, moved to <span class="aa-path">trading-desk\\removed\\</span>.</li>
         <li>The trading account itself is untouched: <b>open trades stay open</b> at the broker.</li></ul>
       ${a.terminal_copy ? `<label class="aa-opt aa-del"><input type="checkbox" class="aa-delt">
         <span><b>Also delete its MT5 terminal copy</b> (${a.terminal_mb} MB) — closes that MT5 window and deletes

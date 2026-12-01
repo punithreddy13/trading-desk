@@ -1,8 +1,12 @@
-# Vantage Desk — real-time risk & trade-management dashboard for MetaTrader 5
+# Trading Desk — real-time risk & trade-management dashboard for MetaTrader 5
 
 A self-hosted trading desk that sits between a trader and their MT5 terminal and enforces the
 rules a trader sets for themselves: pre-trade risk checks, daily loss limits, a 24-hour kill
 switch that can't be talked out of, and automated trade management measured in R multiples.
+
+**Works with any MetaTrader 5 trading account:** any broker, demo or live, standard or cent.
+Broker symbol suffixes and contract specs are detected automatically, and several accounts can
+run side by side.
 
 - **Stack:** Python · FastAPI · WebSockets · SQLite · MetaTrader 5 API · vanilla JS (ES modules, canvas charts) · Cloudflare Tunnel · Discord/Slack webhooks
 - **Size:** ~21k lines · 32 backend modules · 22 frontend views · 70+ REST endpoints
@@ -89,7 +93,7 @@ How it stays reliable:
 | **Macro & news** | Economic calendar with actual-vs-forecast surprise and price-move study, headline feed with rule-based gold/Nasdaq bias, US Treasury yield curve & auction calendar, synthetic DXY from FX crosses |
 | **Strategy bots** | EMA 9/15 pullback and Power-of-Three signal bots, ported 1:1 from their backtests — each ships with its research status, including the ones that failed null tests |
 | **Remote access** | Optional Cloudflare tunnel with password login, signed expiring HttpOnly cookies and an audit trail of logins |
-| **Multi-account** | One desk per terminal, each on its own port and data directory; add accounts from the UI without the desk ever seeing the broker password |
+| **Multi-account** | Connect any number of MT5 accounts from any broker: one desk per terminal, each on its own port and data directory; add accounts from the UI without the desk ever seeing the account password |
 
 ## Running it
 

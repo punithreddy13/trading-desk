@@ -6,7 +6,7 @@ a portable copy of the broker's installed terminal (Exness: "MetaTrader 5 EXNESS
 "MetaTrader 5": it logs into ANY broker (FundingPips, BlueGuardian, IC Markets ...) and is copied to
 <home>\\MT5-Terminal-<n>. Then:
 
-  * this PC (vantage-desk): a desk is created for it -- start_<name>.bat, an accounts.json entry
+  * this PC (trading-desk): a desk is created for it -- start_<name>.bat, an accounts.json entry
     (the drop-down), a line in start_all_desks.bat (starts at login), its own data<id> folder --
     and started right away. MONITOR-ONLY (DESK_READ_ONLY=1) unless the user asked for trading,
     and ALLOW_LIVE_TRADING is always false: nothing can trade real money from a new desk.
@@ -27,7 +27,7 @@ import threading
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent          # vantage-desk (or the kit's app folder)
+ROOT = Path(__file__).resolve().parent.parent          # trading-desk (or the kit's app folder)
 KIT_MODE = (ROOT.parent / "deskctl.py").is_file()
 BROKERS = {"Exness": "exness", "Vantage": "vantage"}
 GENERIC = "MT5"            # plain MetaQuotes MetaTrader 5 (Program Files\MetaTrader 5): any broker
@@ -210,7 +210,7 @@ def _bat_for(port):
 
 
 def _console_title(bat_name, fallback):
-    """The window title start_all_desks.bat gives this .bat ("Vantage desk #3"), so a desk started from
+    """The window title start_all_desks.bat gives this .bat ("Trading desk #3"), so a desk started from
     the page looks the same in the taskbar as one started by start_all."""
     m = re.search(rf'start\s+"([^"]+)"\s+/min\s+cmd\s+/c\s+"?[^"\r\n]*?{re.escape(bat_name)}"?', _read(ROOT / "start_all_desks.bat"),
                   re.I)
@@ -300,7 +300,7 @@ def desk_info(a):
             info["bat"] = bat.name
             info["terminal"] = _bat_var(t, "MT5_TERMINAL_PATH")
             dd = (_bat_var(t, "DESK_DATA_DIR") or "").replace("%~dp0", str(ROOT) + os.sep)
-            # only a desk's own data<n> folder inside vantage-desk -- never Main's data\
+            # only a desk's own data<n> folder inside trading-desk -- never Main's data\
             if dd and re.fullmatch(r"data\d+", Path(dd).name) and Path(dd).parent.resolve() == ROOT.resolve():
                 info["data"] = dd
     info["terminal_copy"] = is_copy(info["terminal"])

@@ -48,7 +48,7 @@ from . import mt5_client as mt5c
 from . import risk as riskmod
 from . import stats
 
-MAGIC = 568001                 # PO3 on the VANTAGE desk. prop-desk's PO3 is
+MAGIC = 568001                 # PO3 on this desk. prop-desk's PO3 is
                                # 565001; they attach to different terminals
                                # (FundingPips vs Vantage) so they trade
                                # different accounts, never the same one.
