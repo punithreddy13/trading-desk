@@ -56,7 +56,7 @@ stream, with no paid data vendor.
 
 | Source | What's ingested | Refresh |
 |---|---|---|
-| **MetaTrader 5** | Positions, orders, deal history, equity, M1 candles, ticks | Monitor loop every tick; equity snapshots every 10 s; deal history every 10 s |
+| **MetaTrader 5** | Positions, orders, deal history, equity, M1 candles, ticks | Monitor loop and WebSocket push every 1.5 s; deal history and equity snapshots every 10 s |
 | **Headline wire** | 25 RSS/news feeds: CNBC, MarketWatch, BBC, Al Jazeera, DW, ForexLive, FXStreet, OilPrice, CoinDesk, and official releases from the Fed, ECB, Bank of England, White House and Federal Register | Each feed every 90 s, fetched in parallel on an 8-worker thread pool |
 | **Economic calendar** | ForexFactory schedule plus TradingView calendar actuals vs forecasts | Calendar every 15 min; actuals every 60 s, **every 15 s around a release** |
 | **US Treasury** | Daily par yield curve and auction calendar | 15–30 min TTL cache |
