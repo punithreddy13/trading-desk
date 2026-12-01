@@ -4,8 +4,8 @@ A self-hosted trading desk that sits between a trader and their MT5 terminal and
 rules a trader sets for themselves: pre-trade risk checks, daily loss limits, a 24-hour kill
 switch that can't be talked out of, and automated trade management measured in R multiples.
 
-**Stack:** Python · FastAPI · WebSockets · SQLite · MetaTrader 5 API · vanilla JS (ES modules, canvas charts) · Cloudflare Tunnel · Discord/Slack webhooks
-**Size:** ~21k lines · 32 backend modules · 22 frontend views · 70+ REST endpoints
+- **Stack:** Python · FastAPI · WebSockets · SQLite · MetaTrader 5 API · vanilla JS (ES modules, canvas charts) · Cloudflare Tunnel · Discord/Slack webhooks
+- **Size:** ~21k lines · 32 backend modules · 22 frontend views · 70+ REST endpoints
 
 ---
 
